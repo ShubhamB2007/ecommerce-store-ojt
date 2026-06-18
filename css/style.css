@@ -1,0 +1,434 @@
+/* =========================================================
+   WC26 STORE — main stylesheet
+   Theme colors (World Cup 2026):
+   --wc-dark  : #1f2020  (background)
+   --wc-red   : #d60004  (accent / alerts / sale tags)
+   --wc-green : #b1e804  (primary accent / buttons / highlights)
+   ========================================================= */
+
+:root {
+  --wc-dark: #1f2020;
+  --wc-dark-2: #2a2b2b;   /* card / panel background, a bit lighter than body */
+  --wc-dark-3: #161616;   /* navbar / footer, a bit darker than body */
+  --wc-red: #d60004;
+  --wc-green: #b1e804;
+  --wc-light: #f4f4f4;
+  --wc-muted: #a3a3a3;
+}
+
+/* ---------- Base ---------- */
+body {
+  background-color: var(--wc-dark);
+  color: var(--wc-light);
+  font-family: "Inter", sans-serif;
+  padding-top: 70px; /* space for fixed navbar */
+}
+
+h1, h2, h3, h4, .display-font {
+  font-family: "Anton", sans-serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+a {
+  color: var(--wc-green);
+}
+a:hover {
+  color: var(--wc-red);
+}
+
+::selection {
+  background: var(--wc-green);
+  color: var(--wc-dark);
+}
+
+/* ---------- Navbar ---------- */
+.navbar-wc {
+  background-color: var(--wc-dark-3);
+  border-bottom: 3px solid var(--wc-green);
+}
+
+.navbar-wc .navbar-brand {
+  font-family: "Anton", sans-serif;
+  font-size: 1.5rem;
+  color: var(--wc-light);
+  letter-spacing: 1px;
+}
+
+.navbar-wc .navbar-brand span {
+  color: var(--wc-green);
+}
+
+.navbar-wc .nav-link {
+  color: var(--wc-light);
+  font-weight: 500;
+  margin: 0 6px;
+}
+
+.navbar-wc .nav-link.active {
+  color: var(--wc-green);
+  border-bottom: 2px solid var(--wc-red);
+}
+
+.navbar-wc .nav-link:hover {
+  color: var(--wc-green);
+}
+
+.cart-badge {
+  background-color: var(--wc-red);
+  color: #fff;
+  font-size: 0.7rem;
+  vertical-align: top;
+}
+
+/* ---------- Buttons ---------- */
+.btn-wc-accent {
+  background-color: var(--wc-green);
+  border-color: var(--wc-green);
+  color: var(--wc-dark);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.btn-wc-accent:hover {
+  background-color: #9bcb03;
+  border-color: #9bcb03;
+  color: var(--wc-dark);
+}
+
+.btn-wc-outline {
+  background-color: transparent;
+  border: 2px solid var(--wc-green);
+  color: var(--wc-green);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.btn-wc-outline:hover {
+  background-color: var(--wc-green);
+  color: var(--wc-dark);
+}
+
+.btn-wc-danger {
+  background-color: var(--wc-red);
+  border-color: var(--wc-red);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-wc-danger:hover {
+  background-color: #a40003;
+  border-color: #a40003;
+}
+
+/* ---------- Hero (home page) ---------- */
+.hero {
+  position: relative;
+  background-color: var(--wc-dark-3);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  border-bottom: 4px solid var(--wc-red);
+}
+
+/* diagonal stripe accent — the page's signature visual element */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -10%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(177, 232, 4, 0.18), rgba(214, 0, 4, 0.18));
+  transform: skewX(-12deg);
+}
+
+.hero .hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 90px 20px;
+}
+
+.hero .sale-tag {
+  display: inline-block;
+  background-color: var(--wc-red);
+  color: #fff;
+  font-family: "Anton", sans-serif;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+
+.hero h1 {
+  font-size: 3.2rem;
+  line-height: 1.1;
+}
+
+.hero h1 .accent {
+  color: var(--wc-green);
+}
+
+/* ---------- Category cards (home page) ---------- */
+.category-card {
+  background-color: var(--wc-dark-2);
+  border: 1px solid #3a3b3b;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  height: 100%;
+  text-decoration: none;
+  display: block;
+}
+.category-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--wc-green);
+}
+.category-card img {
+  height: 220px;
+  object-fit: cover;
+  width: 100%;
+}
+.category-card .category-card-body {
+  padding: 18px;
+}
+.category-card h3 {
+  color: var(--wc-light);
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+.category-card p {
+  color: var(--wc-muted);
+  margin-bottom: 0;
+}
+
+/* ---------- Product cards (catalog) ---------- */
+.product-card {
+  background-color: var(--wc-dark-2);
+  border: 1px solid #3a3b3b;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 100%;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--wc-green);
+}
+.product-card .card-img-top {
+  height: 230px;
+  object-fit: cover;
+  background-color: #111;
+}
+.product-card .card-body {
+  display: flex;
+  flex-direction: column;
+}
+.product-card .card-title {
+  font-family: "Anton", sans-serif;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+}
+.product-card .price {
+  color: var(--wc-green);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.product-card .badge-category {
+  background-color: var(--wc-dark-3);
+  color: var(--wc-green);
+  border: 1px solid var(--wc-green);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+/* ---------- Filter bar (catalog page) ---------- */
+.filter-bar {
+  background-color: var(--wc-dark-2);
+  border: 1px solid #3a3b3b;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.filter-btn {
+  background-color: transparent;
+  border: 1px solid var(--wc-muted);
+  color: var(--wc-light);
+  border-radius: 20px;
+  padding: 6px 16px;
+  margin: 4px;
+  font-size: 0.9rem;
+  transition: all 0.15s ease;
+}
+.filter-btn:hover {
+  border-color: var(--wc-green);
+  color: var(--wc-green);
+}
+.filter-btn.active {
+  background-color: var(--wc-green);
+  border-color: var(--wc-green);
+  color: var(--wc-dark);
+  font-weight: 700;
+}
+
+.form-control-wc, .form-select-wc {
+  background-color: var(--wc-dark-3);
+  border: 1px solid #3a3b3b;
+  color: var(--wc-light);
+}
+.form-control-wc:focus, .form-select-wc:focus {
+  background-color: var(--wc-dark-3);
+  color: var(--wc-light);
+  border-color: var(--wc-green);
+  box-shadow: 0 0 0 0.2rem rgba(177, 232, 4, 0.25);
+}
+.form-control-wc::placeholder {
+  color: var(--wc-muted);
+}
+
+/* ---------- Product details page ---------- */
+.gallery-main {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #3a3b3b;
+  background-color: #111;
+}
+.gallery-thumb {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid #3a3b3b;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: all 0.15s ease;
+}
+.gallery-thumb:hover,
+.gallery-thumb.active {
+  opacity: 1;
+  border-color: var(--wc-green);
+}
+
+.specs-table {
+  color: var(--wc-light);
+}
+.specs-table th {
+  color: var(--wc-muted);
+  width: 40%;
+  font-weight: 500;
+}
+.specs-table td, .specs-table th {
+  border-color: #3a3b3b !important;
+}
+
+/* ---------- Cart page ---------- */
+.table-wc {
+  color: var(--wc-light);
+  vertical-align: middle;
+}
+.table-wc thead {
+  background-color: var(--wc-dark-3);
+}
+.table-wc td, .table-wc th {
+  border-color: #3a3b3b !important;
+}
+.cart-thumb {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: #111;
+}
+.qty-box {
+  width: 90px;
+  background-color: var(--wc-dark-3);
+  color: var(--wc-light);
+  border: 1px solid #3a3b3b;
+  text-align: center;
+}
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #3a3b3b;
+  background-color: var(--wc-dark-3);
+  color: var(--wc-light);
+}
+.qty-btn:hover {
+  border-color: var(--wc-green);
+  color: var(--wc-green);
+}
+
+.cart-summary {
+  background-color: var(--wc-dark-2);
+  border: 1px solid #3a3b3b;
+  border-radius: 10px;
+  padding: 22px;
+}
+
+/* ---------- About page ---------- */
+.map-frame {
+  width: 100%;
+  height: 320px;
+  border: 0;
+  border-radius: 10px;
+  filter: grayscale(40%) invert(92%) contrast(90%);
+}
+
+.accordion-wc .accordion-item {
+  background-color: var(--wc-dark-2);
+  border: 1px solid #3a3b3b;
+}
+.accordion-wc .accordion-button {
+  background-color: var(--wc-dark-2);
+  color: var(--wc-light);
+  font-weight: 600;
+}
+.accordion-wc .accordion-button:not(.collapsed) {
+  background-color: var(--wc-dark-3);
+  color: var(--wc-green);
+  box-shadow: none;
+}
+.accordion-wc .accordion-button:focus {
+  box-shadow: none;
+  border-color: var(--wc-green);
+}
+.accordion-wc .accordion-body {
+  color: var(--wc-muted);
+}
+
+/* ---------- Newsletter & Footer ---------- */
+.newsletter-section {
+  background-color: var(--wc-dark-3);
+  border-top: 3px solid var(--wc-red);
+  border-bottom: 3px solid var(--wc-red);
+  padding: 50px 0;
+}
+
+footer.site-footer {
+  background-color: var(--wc-dark-3);
+  color: var(--wc-muted);
+  padding: 30px 0;
+  font-size: 0.9rem;
+}
+footer.site-footer a {
+  color: var(--wc-muted);
+}
+footer.site-footer a:hover {
+  color: var(--wc-green);
+}
+
+/* ---------- Misc ---------- */
+.section-title {
+  border-left: 6px solid var(--wc-red);
+  padding-left: 14px;
+  margin-bottom: 30px;
+}
+
+.toast-wc {
+  background-color: var(--wc-dark-2);
+  border: 1px solid var(--wc-green);
+  color: var(--wc-light);
+}

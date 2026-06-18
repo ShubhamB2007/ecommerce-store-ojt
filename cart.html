@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | WC26 Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-wc fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">WC<span>26</span> STORE</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About &amp; Support</a></li>
+          <li class="nav-item">
+            <a class="nav-link active" href="cart.html">
+              Cart <span class="badge cart-badge rounded-pill" id="cart-count">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5 mt-4">
+    <h1 class="section-title">Your Shopping Cart</h1>
+
+    <div id="empty-cart-msg" class="text-center mt-5" style="display: none;">
+      <h3 class="mb-3 text-muted">Your cart is completely empty!</h3>
+      <a href="products.html" class="btn btn-dark btn-lg mt-2">Go Shopping</a>
+    </div>
+
+    <div id="cart-content" style="display: none;">
+      <div class="table-responsive mb-4">
+        <table class="table align-middle shadow-sm">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Name</th>
+              <th scope="col">Price</th>
+              <th scope="col">Quantity</th>
+              <th scope="col">Subtotal</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="cart-table-body" class="table-info border-info">
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row justify-content-end">
+        <div class="col-md-5 col-lg-4">
+          <div class="card shadow border-warning bg-transparent text-white">
+            <div class="card-body">
+              <h4 class="fw-bold mb-3">Order Summary</h4>
+              <div class="d-flex justify-content-between mb-3 fs-5">
+                <span>Total:</span>
+                <span class="fw-bold accent" id="cart-total-display">$0.00</span>
+              </div>
+              <button class="btn btn-wc-accent text-dark fw-bold w-100 btn-lg" onclick="handleCheckout()">
+                Proceed to Checkout
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer text-center mt-5">
+    <div class="container">
+      <p class="mb-1">&copy; 2026 WC26 Store.</p>
+      <p class="mb-0"><a href="about.html">About &amp; Support</a> · <a href="index.html">Home</a> · <a href="products.html">Products</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+
+  <script>
+    // This function builds the HTML for the cart page
+    function renderCartPage() {
+      const cart = getCart(); // From cart.js
+      const tableBody = document.getElementById("cart-table-body");
+      const emptyMsg = document.getElementById("empty-cart-msg");
+      const cartContent = document.getElementById("cart-content");
+      const totalDisplay = document.getElementById("cart-total-display");
+
+      // Check if cart is empty
+      if (cart.length === 0) {
+        emptyMsg.style.display = "block";
+        cartContent.style.display = "none";
+        return;
+      }
+
+      // If not empty, show the table
+      emptyMsg.style.display = "none";
+      cartContent.style.display = "block";
+      tableBody.innerHTML = ""; // Clear old HTML
+
+      // Loop over items and generate table rows
+      cart.forEach(item => {
+        // Find the full product info from data.js
+        const product = PRODUCTS.find(p => p.id === item.id);
+        
+        if (product) {
+          const subtotal = product.price * item.qty;
+          
+          tableBody.innerHTML += `
+            <tr>
+              <td>
+                <img src="${product.image}" alt="${product.name}" class="img-thumbnail bg-light" style="width: 70px; height: 70px; object-fit: cover;">
+              </td>
+              <td class="fw-bold">${product.name}</td>
+              <td>$${product.price.toFixed(2)}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-secondary" onclick="updateAndRefresh(${product.id}, ${item.qty - 1})">-</button>
+                <span class="mx-2 fw-bold">${item.qty}</span>
+                <button class="btn btn-sm btn-outline-secondary" onclick="updateAndRefresh(${product.id}, ${item.qty + 1})">+</button>
+              </td>
+              <td class="fw-bold text-success">$${subtotal.toFixed(2)}</td>
+              <td>
+                <button class="btn btn-sm btn-danger" onclick="removeAndRefresh(${product.id})">Remove</button>
+              </td>
+            </tr>
+          `;
+        }
+      });
+
+      // Update the Total Price using function from cart.js
+      totalDisplay.textContent = "$" + getCartTotal().toFixed(2);
+    }
+
+    // Wrapper functions to update cart AND refresh the screen
+    function updateAndRefresh(productId, newQty) {
+      updateCartQty(productId, newQty); // Updates localStorage
+      renderCartPage();                 // Redraws the screen
+    }
+
+    function removeAndRefresh(productId) {
+      removeFromCart(productId);        // Removes from localStorage
+      renderCartPage();                 // Redraws the screen
+    }
+
+    // Run when the page loads
+    document.addEventListener("DOMContentLoaded", renderCartPage);
+  </script>
+</body>
+</html>
